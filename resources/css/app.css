@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #1D6DE5;
+  --primary-dark: #1557BB;
+  --primary-light: #EBF3FF;
+  --success: #16A34A;
+  --warning: #D97706;
+  --danger: #DC2626;
+}
+
+@layer base {
+  body {
+    color: #374151;
+    background: #F8FAFC;
+    font-family: var(--font-inter), system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Default screen styles for receipt */
+.receipt-print .info {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #9ca3af;
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+.receipt-print .info p {
+  margin: 0.125rem 0;
+}
+.receipt-print .items {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #9ca3af;
+}
+.receipt-print .item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin: 0.25rem 0;
+}
+.receipt-print .item .name {
+  flex: 1;
+  padding-right: 0.5rem;
+  word-break: break-word;
+}
+.receipt-print .item .price {
+  white-space: nowrap;
+}
+.receipt-print .totals {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+}
+.receipt-print .totals .row {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.25rem 0;
+}
+.receipt-print .totals .row.total {
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid #000;
+}
+.receipt-print .footer {
+  text-align: center;
+  font-size: 0.625rem;
+  color: #6b7280;
+  margin-top: 0.75rem;
+}
+
+@media print {
+  @page {
+    margin: 0;
+    size: var(--receipt-width, 58mm) auto;
+  }
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: var(--receipt-width, 58mm) !important;
+    background: #fff !important;
+  }
+  /* Hide everything by default */
+  body > * {
+    display: none !important;
+  }
+  /* Force show the print container */
+  body .print-root,
+  body .print-root * {
+    display: revert !important;
+    visibility: visible !important;
+  }
+  body .print-root {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--receipt-width, 58mm);
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  .print-root .no-print {
+    display: none !important;
+  }
+  .receipt-print,
+  .receipt-print * {
+    color: #000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    font-weight: 700 !important;
+    text-shadow: 0 0 0 #000 !important;
+  }
+  .receipt-print {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 2mm 1mm 2mm 0 !important;
+    font-family: 'Courier New', 'Consolas', monospace !important;
+    font-size: var(--receipt-font, 12px) !important;
+    line-height: 1.45 !important;
+    background: #fff !important;
+  }
+  .receipt-print h2 {
+    font-size: 15px !important;
+    margin: 0 0 1mm 0 !important;
+  }
+  .receipt-print .info {
+    border-bottom: 1px dashed #000 !important;
+    margin-bottom: 2mm !important;
+    padding-bottom: 2mm !important;
+  }
+  .receipt-print .items {
+    border-bottom: 1px dashed #000 !important;
+    margin-bottom: 2mm !important;
+    padding-bottom: 2mm !important;
+  }
+  .receipt-print .item,
+  .receipt-print .totals .row {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 4mm !important;
+    margin: 0.5mm 0 !important;
+  }
+  .receipt-print .item .name {
+    flex: 1 !important;
+    word-break: break-word !important;
+  }
+  .receipt-print .item .price,
+  .receipt-print .totals .row span:last-child {
+    white-space: nowrap !important;
+  }
+  .receipt-print .totals .row.total {
+    border-top: 1px solid #000 !important;
+    font-weight: bold !important;
+    font-size: 12px !important;
+    margin-top: 1mm !important;
+    padding-top: 1mm !important;
+  }
+  .receipt-print .footer {
+    text-align: center !important;
+    font-size: 9px !important;
+    margin-top: 3mm !important;
+  }
+  .receipt-print .info p {
+    margin: 0.3mm 0 !important;
+  }
+}
+
